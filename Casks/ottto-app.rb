@@ -52,21 +52,24 @@ cask "ottto-app" do
 
   uninstall quit: "net.ottto.Companion"
 
-  zap trash: [
-    "~/Library/Application Support/Ottto",
-    "~/Library/Caches/net.ottto.Companion",
-    "~/Library/HTTPStorages/net.ottto.Companion",
-    "~/Library/Logs/Ottto",
-    "~/Library/Preferences/net.ottto.Companion.plist",
-    "~/Library/Saved Application State/net.ottto.Companion.savedState",
-  ]
+  # Zap deletes the data folder that the app and the formula share, so it stops
+  # the service first, whichever of them owns the job.
+  zap launchctl: "net.ottto.service",
+      trash:     [
+        "~/Library/Application Support/Ottto",
+        "~/Library/Caches/net.ottto.Companion",
+        "~/Library/HTTPStorages/net.ottto.Companion",
+        "~/Library/Logs/Ottto",
+        "~/Library/Preferences/net.ottto.Companion.plist",
+        "~/Library/Saved Application State/net.ottto.Companion.savedState",
+      ]
 
   caveats <<~EOS
     If Ottto was not running when it was upgraded, open Ottto to start its
     background service again.
 
     If you run Ottto's service through the Homebrew formula instead, this cask
-    does not change it.
+    does not change it, except that --zap also stops it and deletes its data.
 
     This cask needs Homebrew 6.0.16 or newer.
   EOS
