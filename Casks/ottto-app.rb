@@ -1,6 +1,6 @@
 cask "ottto-app" do
-  version "0.1.326"
-  sha256 "1ace66b9cfc698a829b93a798d3102561925cc779f612db5569ab6499f9e4773"
+  version "0.1.327"
+  sha256 "fbd6f2b77a70421d7c4761067956cb46a5b61bb70cdc7cf768e2d24f072ae5c9"
 
   url "https://install.ottto.net/ottto-local-platform/releases/stable/#{version}/Ottto-macos-arm64.dmg"
   name "Ottto"
